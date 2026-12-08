@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: lifevault-api
+  web:
+    resources:
+      static-locations:
+        - classpath:/META-INF/resources/
+        - classpath:/resources/
+        - classpath:/static/
+        - classpath:/public/
+        - file:../frontend/
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/lifevault?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:lifevault_app}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 100MB
+
+server:
+  port: ${SERVER_PORT:8081}
+  error:
+    include-message: never
+    include-stacktrace: never
+  forward-headers-strategy: framework
+
+lifevault:
+  storage:
+    root: ${LIFEVAULT_STORAGE_ROOT:./var/private-files}
+  jwt:
+    secret: ${LIFEVAULT_JWT_SECRET}
+  auth:
+    access-token-ttl: PT15M
+    refresh-token-ttl: P30D
+    cookie-secure: ${LIFEVAULT_AUTH_COOKIE_SECURE:true}
+  cors:
+    allowed-origins: ${LIFEVAULT_CORS_ALLOWED_ORIGINS:http://localhost:5500,http://127.0.0.1:5500}
+  encryption:
+    master-key: ${LIFEVAULT_ENCRYPTION_MASTER_KEY}
+    key-version: ${LIFEVAULT_ENCRYPTION_KEY_VERSION:v1}

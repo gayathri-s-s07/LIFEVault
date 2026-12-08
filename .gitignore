@@ -1,0 +1,40 @@
+
+# Java / Spring Boot
+target/
+*.class
+*.jar
+*.war
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+*.pem
+*.key
+*.p12
+*.jks
+
+# Database files and backups
+*.sqlite
+*.db
+*.dump
+*.bak
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db.env
+.env.*
+!.env.example
+**/target/
+**/var/private-files/
+*.log

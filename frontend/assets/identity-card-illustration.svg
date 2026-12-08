@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="380" viewBox="0 0 520 380" fill="none">
+  <defs>
+    <linearGradient id="card" x1="120" y1="87" x2="397" y2="296" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9E8D9"/>
+      <stop offset="1" stop-color="#F4E8D5"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="96" y1="118" x2="417" y2="302" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#66835E"/>
+      <stop offset="1" stop-color="#C28A5A"/>
+    </linearGradient>
+    <filter id="shadow" x="48" y="36" width="431" height="324" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <circle cx="266" cy="190" r="151" fill="#7B8A64" fill-opacity=".08"/>
+  <circle cx="266" cy="190" r="124" stroke="#7D8E6C" stroke-opacity=".2" stroke-dasharray="3 8"/>
+  <ellipse cx="263" cy="316" rx="157" ry="19" fill="#665B43" fill-opacity=".16" filter="url(#shadow)"/>
+  <g transform="rotate(-7 261 194)">
+    <rect x="94" y="91" width="334" height="210" rx="24" fill="url(#card)" stroke="#768B68" stroke-opacity=".58"/>
+    <path d="M95 115a24 24 0 0 1 24-24h286a24 24 0 0 1 24 24v24H95v-24Z" fill="#778B68" fill-opacity=".13"/>
+    <circle cx="125" cy="117" r="11" fill="url(#accent)"/>
+    <path d="M122 117h6m-3-3v6" stroke="#F8F5EA" stroke-linecap="round" stroke-width="1.5"/>
+    <text x="146" y="122" fill="#40513D" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">IDENTITY DOCUMENT</text>
+    <rect x="116" y="158" width="91" height="112" rx="16" fill="#E0E2D2" stroke="#9DAA89" stroke-opacity=".58"/>
+    <circle cx="161.5" cy="197" r="19" fill="#A18B70" fill-opacity=".76"/>
+    <path d="M131 250c4-21 15-32 31-32s27 11 31 32" fill="#738567"/>
+    <rect x="225" y="167" width="156" height="9" rx="4.5" fill="#5A6752" fill-opacity=".84"/>
+    <rect x="225" y="188" width="118" height="6" rx="3" fill="#7F8974" fill-opacity=".6"/>
+    <rect x="225" y="207" width="132" height="6" rx="3" fill="#7F8974" fill-opacity=".45"/>
+    <rect x="225" y="236" width="138" height="22" rx="7" fill="#F5F1E7" stroke="#9DAB8E" stroke-opacity=".55"/>
+    <text x="237" y="251" fill="#58664E" font-family="Segoe UI,Arial,sans-serif" font-size="10" letter-spacing="2">XXXX XXXX XXXX</text>
+    <text x="116" y="286" fill="#75806F" font-family="Segoe UI,Arial,sans-serif" font-size="8" letter-spacing="1.7">PRIVATE • ENCRYPTED • YOURS</text>
+  </g>
+  <g>
+    <rect x="322" y="273" width="132" height="45" rx="14" fill="#F8F5EC" stroke="#A5B095" stroke-opacity=".78"/>
+    <circle cx="343" cy="295" r="5" fill="#698260"/>
+    <text x="356" y="291" fill="#465641" font-family="Segoe UI,Arial,sans-serif" font-size="9" font-weight="700">AADHAAR &amp; ID</text>
+    <text x="356" y="305" fill="#77806F" font-family="Segoe UI,Arial,sans-serif" font-size="8">Securely organized</text>
+  </g>
+</svg>
