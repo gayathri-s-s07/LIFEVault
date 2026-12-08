@@ -15,7 +15,7 @@ $edgePaths = @(
     (Join-Path $env:ProgramFiles "Microsoft\Edge\Application\msedge.exe"),
     (Join-Path ${env:ProgramFiles(x86)} "Microsoft\Edge\Application\msedge.exe")
 )
-$launcherMutex = New-Object System.Threading.Mutex($false, "Local\LIFEVaultDesktopLauncher")
+$launcherMutex = New-Object System.Threading.Mutex($false, "Global\LIFEVaultDesktopLauncher")
 $ownsMutex = $false
 
 function Show-LaunchError {
@@ -55,6 +55,34 @@ function Test-LifeVaultReady {
 function Test-BackendPortListening {
     return [bool](Get-NetTCPConnection -LocalPort 8081 -State Listen -ErrorAction SilentlyContinue |
         Select-Object -First 1)
+}
+
+function Wait-ForLifeVault {
+    param([int]$TimeoutSeconds = 300)
+
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    while ((Get-Date) -lt $deadline) {
+        if (Test-LifeVaultReady) {
+            return $true
+        }
+        Start-Sleep -Seconds 2
+    }
+    return (Test-LifeVaultReady)
+}
+
+function Open-LifeVault {
+    $browserPath = $edgePaths | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+    if (-not $browserPath) {
+        $browserPath = $chromePaths | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+    }
+
+    if ($browserPath) {
+        Start-Process -FilePath $browserPath `
+            -ArgumentList @("--new-window", $appUrl, "--start-maximized") `
+            -WindowStyle Normal
+    } else {
+        Start-Process $appUrl -WindowStyle Normal
+    }
 }
 
 function Save-DatabasePassword {
@@ -117,6 +145,10 @@ try {
     }
 
     if (-not $ownsMutex) {
+        if (-not (Wait-ForLifeVault)) {
+            throw "LIFEVault is still starting. Wait a moment, then double-click the shortcut again."
+        }
+        Open-LifeVault
         return
     }
 
@@ -147,32 +179,15 @@ try {
                 -PassThru
         }
 
-        $deadline = (Get-Date).AddMinutes(5)
-        while ((Get-Date) -lt $deadline) {
-            Start-Sleep -Seconds 2
-            if (Test-LifeVaultReady) {
-                break
-            }
+        if (-not (Wait-ForLifeVault)) {
             if ($backendProcess -and $backendProcess.HasExited) {
                 throw "LIFEVault stopped during startup. Check '$stdoutPath' and '$stderrPath'."
             }
-        }
-
-        if (-not (Test-LifeVaultReady)) {
             throw "LIFEVault is not responding yet. Check the startup logs in '$logDirectory', then double-click the shortcut again."
         }
     }
 
-    $browserPath = $edgePaths | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
-    if (-not $browserPath) {
-        $browserPath = $chromePaths | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
-    }
-    $browserArguments = @("--new-window", $appUrl, "--start-maximized")
-    if (-not $browserPath) {
-        Start-Process $appUrl -WindowStyle Normal
-    } else {
-        Start-Process -FilePath $browserPath -ArgumentList $browserArguments -WindowStyle Normal
-    }
+    Open-LifeVault
 } catch {
     Show-LaunchError -Message $_.Exception.Message
 } finally {
